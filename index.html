@@ -1,0 +1,207 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!doctype html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="id"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta charset="utf-8" /&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</span></p>
+<p class="p1"><span class="s1">&lt;title&gt;Anthropometric Calculator - Demo&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1">&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;font-size:14px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>body{background:#f3f5f7;margin:0;padding:24px;display:flex;justify-content:center}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.card{background:#fff;border-radius:8px;box-shadow:0 6px 20px rgba(20,30,40,0.08);width:760px;max-width:95%;padding:18px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>h1{margin:0 0 12px;font-size:18px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>label{display:block;font-size:13px;margin-bottom:6px;color:#333}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>input[type="date"], input[type="number"], select{width:100%;padding:8px;border:1px solid #d6dbe0;border-radius:6px;font-size:14px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.controls{display:flex;gap:10px;margin-top:8px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>button{padding:10px 14px;border-radius:8px;border:0;background:#2b8aee;color:#fff;cursor:pointer;font-weight:600}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>button.secondary{background:#e6eefc;color:#0b4fa2}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.results{margin-top:16px;border-top:1px dashed #e6e9ec;padding-top:12px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f4f6f8}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.row:last-child{border-bottom:0}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.label{color:#666}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.value{font-weight:700;color:#222}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.cat-verylow{background:#fff0f0;color:#a12}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.cat-normal{background:#eef9ee;color:#177a2b}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.cat-high{background:#fff7e6;color:#a85c00}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.cat-veryhigh{background:#fff0f7;color:#a60b6c}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.small-note{font-size:12px;color:#666;margin-top:8px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>@media (max-width:640px){.grid{grid-template-columns:1fr}}</span></p>
+<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="card" role="application" aria-label="Anthropometric Calculator"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Kalkulator Antropometri — Demo&lt;/h1&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="grid" aria-hidden="false"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label for="dob"&gt;Tanggal lahir&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input id="dob" type="date" value=""&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label for="visitDate"&gt;Tanggal pemeriksaan&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input id="visitDate" type="date" value=""&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label for="weight"&gt;Berat (kg)&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input id="weight" type="number" min="0" step="0.01" placeholder="mis. 8.71"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label for="height"&gt;Tinggi / Panjang (cm)&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input id="height" type="number" min="0" step="0.1" placeholder="mis. 68.5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="controls"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button id="calcBtn"&gt;Hitung&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button id="clearBtn" class="secondary"&gt;Bersihkan&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div style="flex:1"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div style="align-self:center;color:#666;font-size:13px"&gt;Versi demo — Simpan &amp; buka file ini&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="results" id="results" aria-live="polite" hidden&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="label"&gt;Umur&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="value" id="ageText"&gt;—&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="label"&gt;Berat badan&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="value" id="weightText"&gt;— kg&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="label"&gt;Tinggi&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="value" id="heightText"&gt;— cm&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="label"&gt;BMI (kg/m²)&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="value" id="bmiText"&gt;—&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="label"&gt;Kategori BMI&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="value" id="bmiCat"&gt;&lt;span class="badge cat-normal"&gt;—&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="small-note" id="noteArea"&gt;Catatan: Kalkulator ini menghitung umur &amp; BMI dasar. Untuk z-score/growth-chart perlu referensi WHO tambahan.&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// inisialisasi tanggal default: pemeriksaan = hari ini</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const dobEl = document.getElementById('dob');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const visitEl = document.getElementById('visitDate');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const weightEl = document.getElementById('weight');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const heightEl = document.getElementById('height');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const calcBtn = document.getElementById('calcBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const clearBtn = document.getElementById('clearBtn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const results = document.getElementById('results');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const ageText = document.getElementById('ageText');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const weightText = document.getElementById('weightText');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const heightText = document.getElementById('heightText');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const bmiText = document.getElementById('bmiText');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const bmiCat = document.getElementById('bmiCat');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// set default visit date = today</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const today = new Date().toISOString().slice(0,10);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>visitEl.value = today;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>function clearAll(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>dobEl.value = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>weightEl.value = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>heightEl.value = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>results.hidden = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>clearBtn.addEventListener('click', clearAll);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>function calcAge(dobStr, visitStr) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(!dobStr) return null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const dob = new Date(dobStr);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const visit = visitStr ? new Date(visitStr) : new Date();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(isNaN(dob) || isNaN(visit) || visit &lt; dob) return null;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let years = visit.getFullYear() - dob.getFullYear();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let months = visit.getMonth() - dob.getMonth();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let days = visit.getDate() - dob.getDate();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if (days &lt; 0) { months -= 1; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if (months &lt; 0) { years -= 1; months += 12; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// age in months total</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const totalMonths = years * 12 + months;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return {years, months, totalMonths};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>function calcBMI(weightKg, heightCm){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(!weightKg || !heightCm) return null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const h_m = heightCm/100;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(h_m &lt;= 0) return null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const bmi = weightKg / (h_m*h_m);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return Math.round(bmi*10)/10;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>function bmiCategory(bmi) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(bmi === null) return {label:'—', cls:''};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// kategori dewasa WHO sederhana (jika anak, kategori berbeda — ini demo)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(bmi &lt; 18.5) return {label:'Underweight (&lt;18.5)', cls:'cat-verylow'};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(bmi &lt; 25) return {label:'Normal (18.5–24.9)', cls:'cat-normal'};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(bmi &lt; 30) return {label:'Overweight (25–29.9)', cls:'cat-high'};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return {label:'Obesity (≥30)', cls:'cat-veryhigh'};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>calcBtn.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const dob = dobEl.value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const visit = visitEl.value || today;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const weight = parseFloat(weightEl.value);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const height = parseFloat(heightEl.value);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const age = calcAge(dob, visit);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(!age){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>alert('Periksa tanggal lahir / tanggal pemeriksaan. Pastikan tanggal lahir diisi dan tidak lebih baru dari tanggal pemeriksaan.');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const bmi = calcBMI(weight, height);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// tampilkan</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>ageText.textContent = `${age.years} tahun ${age.months} bulan (${age.totalMonths} bln)`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>weightText.textContent = isNaN(weight) ? '—' : weight.toFixed(2) + ' kg';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>heightText.textContent = isNaN(height) ? '—' : height.toFixed(1) + ' cm';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>bmiText.textContent = bmi === null ? '—' : bmi.toFixed(1);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// kategori</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const cat = bmiCategory(bmi);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>bmiCat.innerHTML = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const span = document.createElement('span');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>span.className = `badge ${cat.cls}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>span.textContent = cat.label;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>bmiCat.appendChild(span);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>results.hidden = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// tekan Enter pada input triggers calc</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>[dobEl, weightEl, heightEl].forEach(el =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>el.addEventListener('keydown', (ev) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(ev.key === 'Enter') { calcBtn.click(); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
